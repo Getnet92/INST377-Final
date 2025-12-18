@@ -1,0 +1,32 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Growth Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a> | <a href="/app.html">Simulator</a>
+    </nav>
+
+    <div class="container">
+        <h1>$100 Investment Simulator</h1>
+        <input type="text" id="symbolInput" placeholder="Enter Ticker (e.g. AAPL)">
+        
+        <select id="timeframe">
+            <option value="7">Past 7 Days</option>
+            <option value="30" selected>Past 30 Days</option>
+            <option value="90">Past 90 Days</option>
+        </select>
+
+        <button onclick="getGrowthData()">Calculate Growth</button>
+
+        <div style="width: 80%; margin: auto;">
+            <canvas id="stockChart"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
