@@ -39,6 +39,7 @@ This application is designed for modern desktop browsers:
 From the project root directory:
 
 bash
-npm install
+> npm install
 
 ## Developer Manua
+
