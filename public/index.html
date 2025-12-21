@@ -1,4 +1,5 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Stock Predictor | Home</title>
@@ -6,52 +7,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 </head>
 <body>
-    <nav>
-        <a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="app.html">Dashboard</a>
-    </nav>
-
-    <header class="hero-section">
-        <h1 class="header-main">Stock Viewer Pro</h1>
-        <p class="hero-subtext">Advanced Financial Growth Simulation & Real-Time Tracking</p>
-        <div class="hero-btns">
-            <a href="app.html" class="btn-primary">Launch Simulator</a>
-        </div>
+    <nav><a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="app.html">Simulator</a></nav>
+    <header class="hero">
+        <h1 class="animate-up">Market Predictor Pro</h1>
+        <p class="animate-up">Data-driven investment simulations</p>
     </header>
-    
     <main class="container">
-        <div id="watchlist-container" class="card">
-            <h2>Your Live Watchlist</h2>
-            <p class="db-status">Connecting to Supabase Database...</p>
-            <ul id="watchlist">
-                </ul>
-        </div>
+        <h2>Your Saved Watchlist</h2>
+        <ul id="watchlist"></ul>
     </main>
-
     <script src="script.js"></script>
-    
     <script>
-        const timeline = anime.timeline({
-            easing: 'easeOutExpo',
-            duration: 1000
-        });
-
-        timeline
-        .add({
-            targets: '.header-main',
-            opacity: [0, 1],
-            translateY: [50, 0],
-            delay: 300
-        })
-        .add({
-            targets: '.hero-subtext',
-            opacity: [0, 1],
-            translateY: [20, 0]
-        }, '-=600')
-        .add({
-            targets: '.card',
-            scale: [0.9, 1],
-            opacity: [0, 1]
-        }, '-=600');
+        anime({ targets: '.animate-up', translateY: [30, 0], opacity: [0, 1], delay: anime.stagger(200) });
     </script>
 </body>
 </html>

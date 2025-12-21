@@ -1,39 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <title>Simulator | Stock Predictor</title>
+    <title>Stock Growth Simulator</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <nav>
-        <a href="index.html">Home</a> | 
-        <a href="about.html">About</a> | 
-        <a href="app.html">Simulator</a>
+        <a href="/">Home</a> | <a href="/app.html">Simulator</a>
     </nav>
 
     <div class="container">
         <h1>$100 Investment Simulator</h1>
-        <p>Visualize the real-world impact of a $100 investment over time.</p>
+        <input type="text" id="symbolInput" placeholder="Enter Ticker (e.g. AAPL)">
+        
+        <select id="timeframe">
+            <option value="7">Past 7 Days</option>
+            <option value="30" selected>Past 30 Days</option>
+            <option value="90">Past 90 Days</option>
+        </select>
 
-        <div class="controls">
-            <input type="text" id="symbolInput" placeholder="Enter Ticker (e.g. AAPL)">
-            
-            <select id="timeframe">
-                <option value="7">7 Days</option>
-                <option value="30" selected>30 Days</option>
-                <option value="90">90 Days</option>
-            </select>
+        <button onclick="getGrowthData()">Calculate Growth</button>
 
-            <div class="button-group">
-                <button class="calc-btn" onclick="getGrowthData()">Calculate Growth</button>
-                
-                <button class="watchlist-btn" onclick="addToWatchlist()">+ Add to Watchlist</button>
-            </div>
-        </div>
-
-        <div class="chart-container">
+        <div style="width: 80%; margin: auto;">
             <canvas id="stockChart"></canvas>
         </div>
     </div>
