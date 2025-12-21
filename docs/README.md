@@ -1,1 +1,27 @@
-Stock Investment SimulatorDescriptionA full-stack Node.js application that simulates the performance of a $100 investment over a user-defined timeframe using real-world historical stock data. Users can calculate the growth of any valid stock ticker and maintain a persistent watchlist backed by a Supabase database.Target BrowsersChrome, Firefox, Safari, Edge (Latest Versions)Developer ManualSetupDependencies: Run npm install.Environment: Ensure a .env file exists in the root with:SUPABASE_URLSUPABASE_KEYALPHA_VANTAGE_KEYDatabase: Create a table named watchlist in Supabase with a text column symbol. Disable Row Level Security (RLS) for public access.Execution: Run node server.js to start the local environment at http://localhost:3000.Technical DetailsAuthored Endpoints:GET /api/watchlist: Retrieves the list of symbols from the database.POST /api/watchlist: Adds a new ticker to the database (Includes a duplicate check).GET /api/stock/:symbol: Proxies external data and performs ROI calculations.Manipulation: The server calculates ROI using the formula: $$V_{final} = 100 \times \left(\frac{P_{current}}{P_{initial}}\right)$$Database: Supabase (PostgreSQL) stores the user watchlist symbols.Libraries: Chart.js for ROI visualization and Anime.js for UI animations.
+# 📈 Stock Investment Simulator
+
+## Description
+
+A full-stack **Node.js** application that simulates the performance of a **$100 investment** over a user-defined timeframe using real-world historical stock data.
+
+Users can calculate the growth of any valid stock ticker and maintain a persistent **watchlist** backed by a **Supabase (PostgreSQL)** database.
+
+---
+
+## 🌐 Target Browsers
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+---
+
+## 👨‍💻 Developer Manual
+
+### Setup
+
+#### 1. Install Dependencies
+```bash
+npm install
+
