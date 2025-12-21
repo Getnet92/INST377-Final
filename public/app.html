@@ -8,32 +8,27 @@
 </head>
 <body>
     <nav>
-        <a href="index.html">Home</a> | 
-        <a href="about.html">About</a> | 
-        <a href="app.html">Simulator</a>
+        <a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="app.html">Simulator</a>
     </nav>
 
     <div class="container">
-        <h1>$100 Investment Simulator</h1>
-        <p>Visualize the real-world impact of a $100 investment over time.</p>
-
-        <div class="controls">
-            <input type="text" id="symbolInput" placeholder="Enter Ticker (e.g. AAPL)">
-            
-            <select id="timeframe">
-                <option value="7">7 Days</option>
-                <option value="30" selected>30 Days</option>
-                <option value="90">90 Days</option>
-            </select>
-
-            <div class="button-group">
+        <h1>Investment Simulator</h1>
+        
+        <div class="card">
+            <div class="controls">
+                <input type="text" id="symbolInput" placeholder="Enter Ticker (e.g. AAPL)">
+                <select id="timeframe">
+                    <option value="7">7 Days</option>
+                    <option value="30" selected>30 Days</option>
+                    <option value="90">90 Days</option>
+                </select>
+                <br>
                 <button class="calc-btn" onclick="getGrowthData()">Calculate Growth</button>
-                
                 <button class="watchlist-btn" onclick="addToWatchlist()">+ Add to Watchlist</button>
             </div>
         </div>
 
-        <div class="chart-container">
+        <div class="chart-container" style="margin-top: 20px;">
             <canvas id="stockChart"></canvas>
         </div>
     </div>
