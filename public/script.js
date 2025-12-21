@@ -70,30 +70,38 @@ function updateChart(ticker, labels, values) {
 // Third Fetch Call: Load Watchlist on page start
 async function loadWatchlist() {
     const listElement = document.getElementById('watchlist');
-    if (!listElement) return; // Prevents errors if on the simulator page
+    const statusText = document.querySelector('.db-status');
+    if (!listElement) return;
 
     try {
-        const res = await fetch('/api/watchlist');
-        const data = await res.json();
+        const response = await fetch('/api/watchlist');
+        const data = await response.json();
         
-        // 1. Put the data on the screen (Requirement: Display DB Data)
-        listElement.innerHTML = data.map(item => `<li>${item.symbol}</li>`).join('');
-
-        // 2. EXTRA CREDIT: Trigger the Anime.js stagger effect
-        // This ensures the items slide in only AFTER they are loaded
-        if (window.anime) {
-            anime({
-                targets: '#watchlist li',
-                translateX: [-50, 0],
-                opacity: [0, 1],
-                delay: anime.stagger(100), // Staggered delay for each list item
-                easing: 'easeOutExpo',
-                duration: 1000
-            });
+        // Handle empty database state
+        if (!data || data.length === 0) {
+            statusText.innerText = "Your watchlist is currently empty. Add stocks in the dashboard!";
+            return;
         }
+
+        statusText.style.display = 'none'; // Hide loading text
+        listElement.innerHTML = data.map(item => `
+            <li class="watchlist-item">
+                <span class="ticker-badge">${item.symbol}</span>
+                <span class="status-dot"></span>
+            </li>
+        `).join('');
+
+        // EXTRA CREDIT: Staggered animation for list items
+        anime({
+            targets: '.watchlist-item',
+            opacity: [0, 1],
+            translateX: [-20, 0],
+            delay: anime.stagger(150)
+        });
+
     } catch (err) {
-        console.error("Watchlist failed to load", err);
+        statusText.innerText = "Error connecting to Database. Check your Supabase keys.";
+        console.error("Watchlist fetch failed", err);
     }
 }
-
 window.onload = loadWatchlist;
