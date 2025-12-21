@@ -1,0 +1,44 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Predictor | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="app.html">Dashboard</a>
+    </nav>
+    <h1 class="header">Stock Predictor Pro</h1>
+    <p>Welcome to your personal stock tracking application.</p>
+    
+    <div id="watchlist-container">
+        <h2>Your Watchlist (From Database)</h2>
+        <ul id="watchlist"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+    anime({
+        targets: '.header',
+        translateY: [-10, 10],
+        direction: 'alternate',
+        loop: true,
+        easing: 'easeInOutSine',
+        duration: 2000
+    });
+
+    function animateWatchlist() {
+        anime({
+            targets: '#watchlist li',
+            translateX: [-50, 0],
+            opacity: [0, 1],
+            delay: anime.stagger(100),
+            easing: 'easeOutExpo',
+            duration: 800
+        });
+    }
+</script>
+</html>
