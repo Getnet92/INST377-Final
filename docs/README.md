@@ -1,29 +1,44 @@
 # 📈 Stock Investment Simulator
 
-## Description
+## Project Description
 
-A full-stack **Node.js** application that simulates the performance of a **$100 investment** over a user-defined timeframe using real-world historical stock data.
+The **Stock Investment Simulator** is a full-stack web application built with **Node.js** that allows users to simulate the performance of a **$100 investment** over a selected timeframe using real-world historical stock data.
 
-Users can calculate the growth of any valid stock ticker and maintain a persistent **watchlist** backed by a **Supabase (PostgreSQL)** database.
-
----
-
-## 🌐 Target Browsers
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+Users can search for valid stock tickers, visualize return-on-investment (ROI) trends, and manage a persistent **watchlist** stored in a **Supabase (PostgreSQL)** database. The application demonstrates client–server interaction, third-party API integration, and full deployment to a production environment.
 
 ---
 
-## 👨‍💻 Developer Manual
+## Target Browsers
 
-### Setup
+This application is designed for modern desktop browsers:
 
-#### 1. Install Dependencies
+- Google Chrome (latest)
+- Mozilla Firefox (latest)
+- Apple Safari (latest)
+- Microsoft Edge (latest)
+
+---
+
+## Developer Manual
+
+> **Audience:**  
+> This section is intended for future developers who will maintain or extend the application.  
+> Readers are assumed to have general knowledge of web development but no prior familiarity with this system.
+
+---
+
+## 1. Installation & Dependencies
+
+### Prerequisites
+- Node.js (v18 or later recommended)
+- npm
+- Supabase account
+- Alpha Vantage API key
+
+### Install Dependencies
+From the project root directory:
+
 ```bash
 npm install
 
-
-
+## Developer Manual
