@@ -38,7 +38,7 @@ This application is designed for modern desktop browsers:
 ### Install Dependencies
 From the project root directory:
 
-```bash
+bash
 npm install
 
-## Developer Manual
+## Developer Manua
