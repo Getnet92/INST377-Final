@@ -66,6 +66,28 @@ function updateChart(ticker, labels, values) {
         }
     });
 }
+// Authored API Endpoint: Write Data to DB 
+async function addToWatchlist() {
+    const symbol = document.getElementById('symbolInput').value.toUpperCase();
+    if (!symbol) return alert("Please enter a ticker first!");
+
+    try {
+        const response = await fetch('/api/watchlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ symbol: symbol })
+        });
+
+        if (response.ok) {
+            alert(`${symbol} added to your watchlist!`);
+        } else {
+            throw new Error("Failed to add to watchlist.");
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Error saving to database. Check your server connection.");
+    }
+}
 
 // Third Fetch Call: Load Watchlist on page start
 async function loadWatchlist() {
