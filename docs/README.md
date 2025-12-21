@@ -43,10 +43,15 @@ bash
 
 ## Running the application 
 To sttart the server locally 
+
 bash
+
 > node server.js
 The application will be available at:
 > http://localhost:3000
+
+V_final = 100 × (P_current / P_initial)
+
 
 
 
