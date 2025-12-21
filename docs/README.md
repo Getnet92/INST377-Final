@@ -41,5 +41,12 @@ From the project root directory:
 bash
 > npm install
 
-## Developer Manua
+## Running the application 
+To sttart the server locally 
+bash
+> node server.js
+The application will be available at:
+> http://localhost:3000
+
+
 
