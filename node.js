@@ -1,4 +1,3 @@
-// Test this in your Node.js back-end environment
 const API_KEY = '49YH98VDH11QPVSH';
 const symbol = 'IBM';
 const url = `https://www.alphavantage.co/query?function=TIME_SERIES_INTRADAY&symbol=${symbol}&interval=5min&apikey=${API_KEY}`;
